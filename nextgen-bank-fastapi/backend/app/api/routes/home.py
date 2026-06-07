@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-router=APIRouter("/home")
-@router.get("/")
+router=APIRouter()
+@router.get("/home")
 def home():
     return {"message":"Welcome to NextGen Bank API"}

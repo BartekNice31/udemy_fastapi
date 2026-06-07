@@ -1,16 +1,17 @@
 from fastapi import FastAPI 
 from datetime import datetime
-
+from .api.main import api_router
+from .core.config import settings
 app = FastAPI(
-    title="NextGen Bank - FastAPI"
-    ,description="Fully features banking API built with FastAPI"
-    ,version="0.0.1"
-)
+    title=settings.PROJECT_NAME
+    ,description=settings.PROJECT_DESCRIPTION
+    ,docs_url=f"{settings.API_V1_STR}/docs"
+    ,redoc_url=f"{settings.API_V1_STR}/redoc"
+    ,openapi_url=f"{settings.API_V1_STR}/openapi.json"
+) 
+
+app.include_router(api_router,prefix=settings.API_V1_STR)
 
 @app.get("/")
-def route():
-    return {"message":"Welcome to NextGen Bank API"}
-
-@app.get("/time_now")
-def time_now():
-    return {"time":datetime.now()}
+def home():
+    return {"message": "Welcome to NextGen Bank API"}
