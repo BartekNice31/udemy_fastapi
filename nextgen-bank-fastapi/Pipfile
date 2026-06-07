@@ -19,6 +19,7 @@ pydantic-settings = "*"
 greenlet = "*"
 numpy = "*"
 pandas = "*"
+loguru = "*"
 
 [dev-packages]
 
