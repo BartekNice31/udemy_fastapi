@@ -1,0 +1,12 @@
+pipenv
+uvicorn
+fastapi
+flask
+python-dotenv
+psycopg2-binary 
+numpy
+pandas
+flask-bootstrap
+python-dotenv 
+psycopg2-binar 
+flask-bootstrap  
